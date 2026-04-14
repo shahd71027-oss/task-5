@@ -1,0 +1,809 @@
+/* style.css - المظهر الكامل لتطبيق مدبّر */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cairo", "Segoe UI", "Tahoma", system-ui, sans-serif;
+  background: #f4f7fc;
+  color: #0a2540;
+}
+
+/* استيراد الخط العربي */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
+
+/* ========== التخطيط الرئيسي ========== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ========== القائمة الجانبية ========== */
+.sidebar {
+  width: 280px;
+  background: #ffffff;
+  border-left: 1px solid #eef2f8;
+  padding: 30px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.02);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, #0f2b3d, #1b4a6e);
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 14px rgba(0, 32, 64, 0.1);
+}
+
+.logo-text h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0a2b3e;
+  line-height: 1.2;
+}
+
+.logo-text p {
+  font-size: 12px;
+  color: #5f7f9e;
+  font-weight: 500;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  margin-bottom: 45px;
+}
+
+.sidebar-nav li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  font-weight: 600;
+  color: #2c4c6e;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 15px;
+}
+
+.sidebar-nav li.active {
+  background: #eef3fc;
+  color: #1e6f9f;
+  border-right: 4px solid #1e6f9f;
+}
+
+.sidebar-nav li:hover:not(.active) {
+  background: #f8fafd;
+}
+
+.quick-section h3 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #7c9ab5;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.quick-section button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: #f9fbfe;
+  border: 1px solid #e2edf7;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #1e4a6e;
+  cursor: pointer;
+  text-align: right;
+  transition: 0.2s;
+}
+
+.quick-section button:hover {
+  background: #eef3fc;
+  border-color: #cbdde9;
+}
+
+/* ========== المحتوى الرئيسي ========== */
+.main {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-x: auto;
+}
+
+/* ========== الهيدر ========== */
+.top-bar {
+  background: white;
+  border-radius: 28px;
+  padding: 14px 24px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  border: 1px solid #eef2f8;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon.small {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+}
+
+.logo-area h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.logo-area p {
+  font-size: 11px;
+  color: #6c86a0;
+}
+
+.online-status {
+  background: #e0f2e9;
+  padding: 5px 12px;
+  border-radius: 40px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e7b48;
+  margin-right: 15px;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icon-btn {
+  background: #f8fafc;
+  border: none;
+  font-size: 18px;
+  padding: 8px 12px;
+  border-radius: 40px;
+  cursor: pointer;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #e53e3e;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 30px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  padding: 6px 16px 6px 20px;
+  border-radius: 50px;
+}
+
+.avatar-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #cbdde9;
+}
+
+.name {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.role {
+  font-size: 11px;
+  color: #5f7f9e;
+}
+
+/* ========== بطاقات الملخص ========== */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.stat-box {
+  background: white;
+  border-radius: 24px;
+  padding: 22px 20px;
+  border: 1px solid #edf2f9;
+  transition: all 0.2s;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #6f8eae;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0a2b3e;
+}
+
+.stat-change {
+  font-size: 12px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.stat-change.up {
+  color: #10b981;
+}
+
+.stat-change.down {
+  color: #ef4444;
+}
+
+/* ========== الشبكة الديناميكية ========== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 26px;
+}
+
+.card {
+  background: white;
+  border-radius: 28px;
+  border: 1px solid #eef2f8;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: 0.2s;
+}
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.card-title h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #133c55;
+}
+
+.card-title a {
+  font-size: 12px;
+  color: #2c7cb6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* الأنشطة */
+.activity {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  align-items: center;
+  background: #fbfdff;
+  border: 1px solid #f0f4fa;
+}
+
+.activity.blue {
+  background: #eff6ff;
+}
+
+.activity.green {
+  background: #f0fdf4;
+}
+
+.activity-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 30px;
+  object-fit: cover;
+}
+
+.act-info {
+  flex: 1;
+}
+
+.act-name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.act-desc {
+  font-size: 12px;
+  color: #617e9e;
+  margin-top: 4px;
+}
+
+.act-time {
+  font-size: 10px;
+  color: #92a9c2;
+  margin-top: 5px;
+}
+
+.act-badge {
+  background: #eef2f8;
+  padding: 5px 12px;
+  border-radius: 40px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.view-all {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-top: 1px solid #eef2f8;
+  padding: 14px;
+  margin-top: 8px;
+  color: #2c7cb6;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* الجدول */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tx-table th {
+  text-align: right;
+  padding: 12px 8px;
+  color: #7c9ab5;
+  font-weight: 600;
+  border-bottom: 1px solid #eef2f8;
+}
+
+.tx-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #f0f5fc;
+}
+
+.tx-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tx-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 40px;
+  object-fit: cover;
+}
+
+.tx-icon {
+  width: 38px;
+  height: 38px;
+  background: #eef3fc;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.tag {
+  padding: 4px 12px;
+  border-radius: 40px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.tag.income {
+  background: #dff1fa;
+  color: #1f6392;
+}
+
+.tag.food {
+  background: #feeed6;
+  color: #b85c00;
+}
+
+.tag.shop {
+  background: #e0e7ff;
+  color: #334bcb;
+}
+
+.tag.work {
+  background: #dff9e6;
+  color: #1e7b48;
+}
+
+.tag.split {
+  background: #f1e5fe;
+  color: #6d3b9b;
+}
+
+.tag.trans {
+  background: #ffe6e5;
+  color: #bc3f33;
+}
+
+.tag.ent {
+  background: #ffe0f0;
+  color: #b13e7c;
+}
+
+.tag.health {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.tag.edu {
+  background: #fef9e3;
+  color: #b67e1a;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 40px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status.wait {
+  background: #fff3cd;
+  color: #b16e0e;
+}
+
+.plus {
+  color: #10b981;
+  font-weight: 800;
+}
+
+.minus {
+  color: #1f2f40;
+  font-weight: 800;
+}
+
+/* الفواتير */
+.bills-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.total {
+  font-size: 36px;
+  font-weight: 800;
+  color: #133c55;
+}
+
+.bills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fafdff;
+  padding: 12px 16px;
+  border-radius: 20px;
+  border: 1px solid #eef3fc;
+}
+
+.bill .due.red {
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.bill .due.orange {
+  color: #f97316;
+}
+
+.bill .due.green {
+  color: #10b981;
+}
+
+/* الميزانية */
+.budget-summary {
+  background: #f8fafd;
+  padding: 16px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.bar {
+  background: #e2e8f0;
+  border-radius: 20px;
+  height: 8px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.fill {
+  background: #2563eb;
+  height: 100%;
+  border-radius: 20px;
+}
+
+.fill.orange {
+  background: #f97316;
+}
+
+.fill.red {
+  background: #ef4444;
+}
+
+.fill.pink {
+  background: #ec489a;
+}
+
+.fill.green {
+  background: #10b981;
+}
+
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cat-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.cat-foot {
+  font-size: 11px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.cat-foot.green {
+  color: #10b981;
+}
+
+.cat-foot.red {
+  color: #dc2626;
+}
+
+.cat-foot.orange {
+  color: #f97316;
+}
+
+/* الرسم البياني */
+.bars {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.bars > div {
+  flex: 1;
+}
+
+.income {
+  background: #3b82f6;
+  width: 45px;
+  margin: 0 auto 8px;
+  border-radius: 12px 12px 4px 4px;
+}
+
+.expense {
+  background: #f97316;
+  width: 45px;
+  margin: 0 auto 8px;
+  border-radius: 12px 12px 4px 4px;
+}
+
+.legend {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.legend span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.legend .inc {
+  background: #3b82f6;
+}
+
+.legend .exp {
+  background: #f97316;
+}
+
+/* وسائل الدفع */
+.payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.payment {
+  background: linear-gradient(135deg, #1f2f3e, #15232e);
+  color: white;
+  padding: 16px;
+  border-radius: 20px;
+}
+
+.payment.visa {
+  background: linear-gradient(145deg, #1a2a3a, #0e1a24);
+}
+
+.payment.master {
+  background: linear-gradient(145deg, #311d2c, #1e111c);
+}
+
+.payment.paypal {
+  background: linear-gradient(145deg, #0f4c5f, #063544);
+}
+
+.number {
+  font-family: monospace;
+  letter-spacing: 1px;
+  font-size: 16px;
+}
+
+.holder {
+  margin-top: 14px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.expiry {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.email {
+  font-size: 14px;
+}
+
+.status {
+  color: #a3e635;
+}
+
+/* ملخص الحساب */
+.accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.account {
+  display: flex;
+  justify-content: space-between;
+  background: #f9fbfe;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid #ecf3f9;
+}
+
+.num {
+  font-weight: 800;
+}
+
+.num.negative {
+  color: #dc2626;
+}
+
+.green {
+  color: #10b981;
+}
+
+/* ========== استجابة الشاشات ========== */
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 240px;
+  }
+  .main {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 780px) {
+  .app {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-left: none;
+    border-bottom: 1px solid #e2edf7;
+  }
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .top-bar {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  .user-area {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 550px) {
+  .tx-table th,
+  .tx-table td {
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+  .card {
+    padding: 16px;
+  }
+}
